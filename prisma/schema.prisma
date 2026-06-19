@@ -1,0 +1,62 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String?   @unique
+  emailVerified DateTime?
+  image         String?
+  password      String?
+  role          String    @default("CANDIDATE") // ADMIN, RECRUITER, CANDIDATE
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  // Candidate relations
+  cvUrl         String?
+  skills        String?
+  experience    String?
+  education     String?
+  applications  Application[]
+
+  // Recruiter relations
+  company       String?
+  jobsPosted    Job[]     @relation("RecruiterJobs")
+}
+
+model Job {
+  id          String   @id @default(cuid())
+  title       String
+  description String
+  location    String
+  salary      String?
+  category    String?
+  type        String // Full-time, Part-time, Contract
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  recruiterId String
+  recruiter   User     @relation("RecruiterJobs", fields: [recruiterId], references: [id], onDelete: Cascade)
+  
+  applications Application[]
+}
+
+model Application {
+  id        String   @id @default(cuid())
+  status    String   @default("APPLIED") // APPLIED, SHORTLISTED, INTERVIEW, OFFERED, REJECTED
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  jobId       String
+  job         Job      @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  
+  candidateId String
+  candidate   User     @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+
+  @@unique([jobId, candidateId])
+}
