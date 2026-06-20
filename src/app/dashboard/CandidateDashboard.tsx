@@ -77,7 +77,7 @@ export default async function CandidateDashboard({ userId }: { userId: string })
             </div>
           ) : (
             <div className="divide-y divide-gray-100">
-              {applications.map((app) => (
+              {applications.map((app: any) => (
                 <div key={app.id} className="p-6 hover:bg-gray-50 transition-colors flex justify-between items-center">
                   <div>
                     <h3 className="text-lg font-medium text-gray-900">{app.job.title}</h3>

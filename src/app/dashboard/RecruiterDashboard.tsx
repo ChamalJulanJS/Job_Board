@@ -41,7 +41,7 @@ export default async function RecruiterDashboard({ userId }: { userId: string })
           </div>
         ) : (
           <div className="divide-y divide-gray-100">
-            {jobs.map((job) => (
+            {jobs.map((job: any) => (
               <div key={job.id} className="p-6 hover:bg-gray-50 transition-colors">
                 <div className="flex justify-between items-start">
                   <div>

@@ -53,7 +53,7 @@ export default async function AdminDashboard() {
           {recentUsers.length === 0 ? (
             <div className="p-6 text-center text-gray-500">No users found.</div>
           ) : (
-            recentUsers.map((user) => (
+            recentUsers.map((user: any) => (
               <div key={user.id} className="p-6 flex items-center justify-between">
                 <div>
                   <p className="font-medium text-gray-900">{user.name}</p>
