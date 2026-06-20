@@ -10,7 +10,7 @@ export default function Home() {
           <span className="block text-blue-600">dream job today</span>
         </h1>
         <p className="mt-6 max-w-2xl mx-auto text-lg text-gray-500">
-          Connect with top employers and discover opportunities that match your skills and aspirations. The most modern job platform for candidates, recruiters, and admins.
+          Connect with top employers and discover opportunities that match your skills and aspirations. The most modern job platform for candidates and recruiters.
         </p>
         
         <div className="mt-10 flex justify-center gap-4">
@@ -25,7 +25,7 @@ export default function Home() {
 
       <div className="w-full bg-gray-50 py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-12 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-12 md:grid-cols-2 max-w-4xl mx-auto">
             <div className="flex flex-col items-center text-center">
               <div className="flex items-center justify-center h-16 w-16 rounded-full bg-blue-100 text-blue-600 mb-6">
                 <Briefcase className="h-8 w-8" />
@@ -40,13 +40,7 @@ export default function Home() {
               <h3 className="text-xl font-bold text-gray-900">For Recruiters</h3>
               <p className="mt-4 text-gray-500">Post jobs, review candidate pipelines, and seamlessly manage interviews and offers.</p>
             </div>
-            <div className="flex flex-col items-center text-center">
-              <div className="flex items-center justify-center h-16 w-16 rounded-full bg-purple-100 text-purple-600 mb-6">
-                <Building2 className="h-8 w-8" />
-              </div>
-              <h3 className="text-xl font-bold text-gray-900">For Admins</h3>
-              <p className="mt-4 text-gray-500">Govern the platform, manage users, categories, and monitor analytics from a central dashboard.</p>
-            </div>
+
           </div>
         </div>
       </div>
