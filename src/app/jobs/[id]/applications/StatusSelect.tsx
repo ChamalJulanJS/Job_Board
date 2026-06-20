@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "next";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 
 export default function StatusSelect({ applicationId, currentStatus }: { applicationId: string, currentStatus: string }) {
