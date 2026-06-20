@@ -39,9 +39,15 @@ A modern, full-stack job board application built for the Full-Stack Development 
 
 ## Test Credentials
 
-To test the application, you can register new users and select their roles, or use the following flow:
-1. Register a user as an **Admin** to see platform analytics.
-2. Register a user as a **Recruiter** to post jobs.
-3. Register a user as a **Candidate** to apply for the jobs posted by the recruiter.
+We have removed the ability for regular users to select the "Admin" role during registration for security purposes. A default Admin account is pre-created in the database.
+
+**Admin Credentials:**
+- **Email:** `admin@jobboard.com`
+- **Password:** `admin123`
+
+To test the application:
+1. Log in using the Admin credentials above to view platform analytics.
+2. Register a new user as a **Recruiter** to post jobs.
+3. Register a new user as a **Candidate** to apply for the jobs posted by the recruiter.
 
 *Passwords are hashed securely using bcryptjs.*

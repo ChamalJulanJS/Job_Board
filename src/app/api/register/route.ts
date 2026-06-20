@@ -10,6 +10,10 @@ export async function POST(req: Request) {
       return NextResponse.json({ message: "Missing required fields" }, { status: 400 });
     }
 
+    if (role === "ADMIN") {
+      return NextResponse.json({ message: "Unauthorized role assignment" }, { status: 403 });
+    }
+
     const existingUser = await prisma.user.findUnique({
       where: { email },
     });

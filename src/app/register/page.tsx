@@ -123,7 +123,6 @@ export default function RegisterPage() {
               >
                 <option value="CANDIDATE">Candidate (Looking for jobs)</option>
                 <option value="RECRUITER">Recruiter (Hiring talent)</option>
-                <option value="ADMIN">Administrator</option>
               </select>
             </div>
           </div>
