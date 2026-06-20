@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Job Application Platform
+
+A modern, full-stack job board application built for the Full-Stack Development Assessment. 
+
+## Tech Stack
+- **Framework:** Next.js 16 (App Router)
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS
+- **Database:** SQLite (Local) via Prisma ORM
+- **Authentication:** NextAuth.js (v5 Beta) with Credentials Provider
+
+## Features
+- **Role-Based Access Control:** Separate dashboards and functionalities for Candidates, Recruiters, and Admins.
+- **Candidates:** Register, complete profiles (Skills, Experience, CV links), browse jobs, search jobs, apply with one click, and track application statuses.
+- **Recruiters:** Post job listings, view applicants in a pipeline, and update candidate statuses (Applied, Shortlisted, Interview, Offered, Rejected).
+- **Admins:** View platform analytics, active jobs count, and recent user registrations.
 
 ## Getting Started
 
-First, run the development server:
+1. Clone the repository.
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Set up the environment variables:
+   Create a `.env` file in the root directory and add:
+   ```env
+   AUTH_SECRET="your-secret-key-here"
+   NEXTAUTH_URL="http://localhost:3000"
+   ```
+4. Push the database schema:
+   ```bash
+   npx prisma db push
+   ```
+5. Run the development server:
+   ```bash
+   npm run dev
+   ```
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Test Credentials
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+To test the application, you can register new users and select their roles, or use the following flow:
+1. Register a user as an **Admin** to see platform analytics.
+2. Register a user as a **Recruiter** to post jobs.
+3. Register a user as a **Candidate** to apply for the jobs posted by the recruiter.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+*Passwords are hashed securely using bcryptjs.*
